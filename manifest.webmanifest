@@ -1,0 +1,20 @@
+{
+  "name": "OpenNeuroVascular — Endovascular Sizing, AVM/dAVF & Bypass Hemodynamics",
+  "short_name": "OpenNeuroVascular",
+  "description": "Zero-build, zero-PHI, offline-first PWA for 3D aneurysm morphometry, tapered flow-diverter foreshortening, WEB & coil packing density, PHASES/mFisher/PRU, Spetzler-Martin/Lawton-Young/Buffalo/RBAS AVM & Borden/Cognard dAVF stratification, and Moyamoya Suzuki/Berlin + STA-MCA Poiseuille & Charbel Cut-Flow Index bypass hemodynamics.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "categories": ["medical", "education", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

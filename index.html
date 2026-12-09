@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenNeuroVascular — Endovascular Sizing, AVM/dAVF &amp; Bypass Hemodynamics</title>
+  <meta
+    name="description"
+    content="Zero-build, zero-PHI, offline-first GitHub Pages PWA for 3D aneurysm morphometry, tapered flow-diverter foreshortening, WEB (+1/-1) &amp; coil packing density, PHASES/mFisher/PRU, Spetzler-Martin/Lawton-Young/Buffalo/RBAS AVM &amp; Borden/Cognard dAVF stratification, and Moyamoya Suzuki/Berlin + STA-MCA Poiseuille &amp; Charbel Cut-Flow Index bypass hemodynamics."
+  />
+  <meta name="author" content="Dr Prajwal Ghimire" />
+  <meta name="theme-color" content="#070d18" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to main workspace</a>
+
+  <!-- Persistent Suite Ribbon (.prazg-suite-bar) -->
+  <nav id="suite-bar" class="prazg-suite-bar no-print" aria-label="PrazG Open-Science Suite Navigation">
+    <div class="suite-bar-inner">
+      <a href="https://prazg.github.io/" class="suite-brand" target="_blank" rel="noopener noreferrer">
+        <span class="suite-brand-dot" aria-hidden="true"></span>
+        <span>prazg.github.io <span class="suite-brand-sub">· Central Observatory</span></span>
+      </a>
+
+      <div class="suite-nav-links">
+        <a class="suite-nav-link" href="https://prazg.github.io/open-neurophys/" target="_blank" rel="noopener noreferrer">OpenNeuroPhys</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/open-awake-map/" target="_blank" rel="noopener noreferrer">OpenAwakeMap</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/open-cranio-plan/" target="_blank" rel="noopener noreferrer">OpenCranioPlan</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/neurocorridor-3d/" target="_blank" rel="noopener noreferrer">NeuroCorridor-3D</a>
+        <a class="suite-nav-link" href="#references-section">Evidence (12 PMIDs)</a>
+      </div>
+
+      <div class="suite-bar-actions">
+        <span class="suite-samd-pill" title="Research &amp; Educational Software — Not a Medical Device">Non-SaMD · Zero-PHI</span>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          aria-pressed="false"
+          aria-label="Switch to light ivory-slate theme"
+        >
+          <span id="theme-toggle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="4.9" y1="4.9" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.1" y2="19.1" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.9" y1="19.1" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.1" y2="4.9" />
+            </svg>
+          </span>
+          <span id="theme-toggle-label">Light Theme</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="hero-header no-print">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-overline">Open-Access Cerebrovascular &amp; Neurointerventional Co-Pilot PWA</div>
+        <h1 class="hero-title">OpenNeuroVascular — Endovascular Sizing, AVM/dAVF &amp; Bypass Hemodynamics</h1>
+        <p class="hero-subtitle">
+          3D aneurysm morphometry with tapered braided flow-diverter foreshortening, WEB (<code>+1 / -1</code>) &amp; coil packing density (<code>&gt;= 24%</code>), PHASES / mFisher / PRU, simultaneous AVM &amp; Borden/Cognard dAVF CVD stratification, and Moyamoya Suzuki/Berlin + STA-MCA Poiseuille Cut-Flow Index (<code>CFI &gt;= 0.50</code>) with CHS ICU guardrails.
+        </p>
+      </div>
+
+      <div class="case-bar-card">
+        <div class="case-bar-row">
+          <div class="field-group">
+            <label for="case-id-input" class="field-label">De-Identified Case ID (Zero-PHI — Never Enter Patient Name)</label>
+            <input id="case-id-input" class="input-control" type="text" value="NVASC-2026-01" autocomplete="off" spellcheck="false" />
+          </div>
+          <button type="button" id="print-report-btn" class="btn-primary">Print Neurovascular / Angio Card</button>
+        </div>
+        <div class="btn-row">
+          <span class="badge badge--emerald">100% Browser-Local</span>
+          <span class="badge badge--cyan">Offline PWA Ready</span>
+          <span class="badge badge--amber">Keyboard Tabs 1–3</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace Tabs Bar -->
+  <nav class="tabs-nav no-print" aria-label="OpenNeuroVascular Workbenches">
+    <div class="container">
+      <div class="tabs-list" role="tablist">
+        <button type="button" id="tab-btn-1" class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-panel-1" data-tab="1">
+          <span class="tab-num">01</span><span>Aneurysm Sizing, Flow Diverter, WEB &amp; Coils</span>
+        </button>
+        <button type="button" id="tab-btn-2" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-2" data-tab="2">
+          <span class="tab-num">02</span><span>AVM &amp; dAVF Angio-Architectonics</span>
+        </button>
+        <button type="button" id="tab-btn-3" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-3" data-tab="3">
+          <span class="tab-num">03</span><span>Moyamoya, STA-MCA Bypass &amp; CHS Guard</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="main-workspace" class="no-print">
+    <div class="container">
+      <!-- ================================================================
+           TAB 1: 3D Aneurysm Morphometry, Tapered Flow Diverter, WEB and Coils
+           ================================================================ -->
+      <section id="tab-panel-1" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-1">
+        <div class="section-card stack-sm">
+          <h2>Built-In Aneurysm Phantoms &amp; Biplane Angiogram / CTA Calibrator</h2>
+          <div id="aneurysm-phantom-grid" class="preset-chip-grid" role="group" aria-label="Built-in aneurysm phantoms"></div>
+          <div id="phantom-summary-banner" class="alert-box alert-box--info"></div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <!-- Left column: Interactive Biplane Canvas + Morphometry + Flow Diverter Sim -->
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <div class="btn-row" style="justify-content: space-between;">
+                <h3 style="margin:0;">Biplane Angiogram / CTA Canvas &amp; Local Scale Calibrator</h3>
+                <span id="angio-px-per-mm-badge" class="badge badge--cyan">Scale: 16.0 px/mm</span>
+              </div>
+
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="angio-image-input" class="field-label">Load Local DSA / CTA Image (Zero-PHI)</label>
+                  <input id="angio-image-input" class="input-control" type="file" accept="image/*" />
+                </div>
+                <div class="field-group">
+                  <label for="angio-mode-select" class="field-label">Canvas Interaction Mode</label>
+                  <select id="angio-mode-select" class="select-control">
+                    <option value="inspect">Inspect Biplane Phantom &amp; Overlay</option>
+                    <option value="calibrate">Calibrate Scale (2-Click Known mm)</option>
+                    <option value="measure">Measure 2-Point Distance on Canvas</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="angio-ref-mm-input" class="field-label">Calibration Ref Length (mm, e.g. 6F = 2.0)</label>
+                  <input id="angio-ref-mm-input" class="input-control" type="number" min="0.5" max="50" step="0.5" value="10.0" />
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="angio-apply-measure-select" class="field-label">Apply 2-Point Measurement To</label>
+                  <select id="angio-apply-measure-select" class="select-control">
+                    <option value="none">Readout Only (Do Not Overwrite)</option>
+                    <option value="domeHeightMm">Dome Height (mm)</option>
+                    <option value="domeWidthMm">Dome Width (mm)</option>
+                    <option value="neckMm">Neck Width (mm)</option>
+                    <option value="parentProxMm">Parent Proximal Diameter (mm)</option>
+                  </select>
+                </div>
+                <div class="btn-row" style="align-items:end;">
+                  <button type="button" id="angio-reset-cal-btn" class="btn-secondary">Reset Calipers</button>
+                  <button type="button" id="angio-clear-image-btn" class="btn-secondary">Clear Image</button>
+                </div>
+              </div>
+
+              <div class="canvas-frame">
+                <canvas id="angio-canvas" width="760" height="340" aria-label="Interactive biplane angiogram and CTA morphometry canvas"></canvas>
+              </div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>3D Aneurysm Morphometry &amp; Volume Inputs</h3>
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="an-height-input" class="field-label">Dome Height H (mm)</label>
+                  <input id="an-height-input" class="input-control" type="number" min="1.5" max="40" step="0.1" value="5.6" />
+                </div>
+                <div class="field-group">
+                  <label for="an-width-input" class="field-label">Dome Width W (mm)</label>
+                  <input id="an-width-input" class="input-control" type="number" min="1.5" max="40" step="0.1" value="6.2" />
+                </div>
+                <div class="field-group">
+                  <label for="an-depth-input" class="field-label">Dome Depth D (mm)</label>
+                  <input id="an-depth-input" class="input-control" type="number" min="1.5" max="40" step="0.1" value="5.4" />
+                </div>
+                <div class="field-group">
+                  <label for="an-neck-input" class="field-label">Neck Diameter N (mm)</label>
+                  <input id="an-neck-input" class="input-control" type="number" min="0.8" max="25" step="0.1" value="4.4" />
+                </div>
+                <div class="field-group">
+                  <label for="an-prox-input" class="field-label">Parent Prox Diam (mm)</label>
+                  <input id="an-prox-input" class="input-control" type="number" min="1.0" max="8" step="0.1" value="2.3" />
+                </div>
+                <div class="field-group">
+                  <label for="an-dist-input" class="field-label">Parent Dist Diam (mm)</label>
+                  <input id="an-dist-input" class="input-control" type="number" min="0.8" max="8" step="0.1" value="2.0" />
+                </div>
+                <div class="field-group">
+                  <label for="an-inflow-input" class="field-label">Inflow Angle (deg)</label>
+                  <input id="an-inflow-input" class="input-control" type="number" min="30" max="180" step="1" value="138" />
+                </div>
+                <div class="field-group">
+                  <label for="an-morph-select" class="field-label">Sac Geometry</label>
+                  <select id="an-morph-select" class="select-control">
+                    <option value="ellipsoid">Single Ellipsoid (pi/6 x H x W x D)</option>
+                    <option value="multilobe">Multi-Lobe / Daughter Sac</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="an-lobe-pct-input" class="field-label">Secondary Lobe Vol (+%)</label>
+                  <input id="an-lobe-pct-input" class="input-control" type="number" min="0" max="80" step="1" value="18" />
+                </div>
+              </div>
+
+              <div class="kpi-strip">
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Dome / Neck</div>
+                  <div id="an-kpi-dn" class="kpi-tile-val">1.41</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Aspect Ratio (AR)</div>
+                  <div id="an-kpi-ar" class="kpi-tile-val">1.27</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Size Ratio (SR)</div>
+                  <div id="an-kpi-sr" class="kpi-tile-val">2.60</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Sac Volume</div>
+                  <div id="an-kpi-vol" class="kpi-tile-val">98.2 mm³</div>
+                </div>
+              </div>
+
+              <div id="an-morph-alert" class="alert-box"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>Braided Flow-Diverter Foreshortening &amp; Tapered Metal-Coverage Simulator</h3>
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="fd-diam-input" class="field-label">Nominal Diam (mm)</label>
+                  <input id="fd-diam-input" class="input-control" type="number" min="2.0" max="6.0" step="0.25" value="2.5" />
+                </div>
+                <div class="field-group">
+                  <label for="fd-len-input" class="field-label">Nominal Length (mm)</label>
+                  <input id="fd-len-input" class="input-control" type="number" min="10" max="40" step="2" value="14" />
+                </div>
+                <div class="field-group">
+                  <label for="fd-strands-select" class="field-label">Braid Strands</label>
+                  <select id="fd-strands-select" class="select-control">
+                    <option value="48">48-Wire Braid (PED / FRED)</option>
+                    <option value="64">64-Wire Braid (Surpass)</option>
+                    <option value="96">96-Wire High-Density</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field-group">
+                  <label for="fd-wire-input" class="field-label">Wire Diameter (um)</label>
+                  <input id="fd-wire-input" class="input-control" type="number" min="20" max="45" step="1" value="30" />
+                </div>
+                <div class="field-group">
+                  <label for="fd-braid-input" class="field-label">Nominal Braid Angle (deg from axial)</label>
+                  <input id="fd-braid-input" class="input-control" type="number" min="45" max="76" step="1" value="68" />
+                </div>
+              </div>
+
+              <div class="canvas-frame">
+                <canvas id="fd-sim-canvas" width="760" height="230" aria-label="Flow-diverter foreshortening and metal coverage simulation canvas"></canvas>
+              </div>
+
+              <div class="kpi-strip">
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Deployed Length</div>
+                  <div id="fd-kpi-deployed" class="kpi-tile-val">16.5 mm</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Elongation / Delta</div>
+                  <div id="fd-kpi-delta" class="kpi-tile-val">+2.5 mm</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Neck Metal Cov</div>
+                  <div id="fd-kpi-neck-cov" class="kpi-tile-val">28.4%</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Landing Margin</div>
+                  <div id="fd-kpi-margin" class="kpi-tile-val">6.0 mm</div>
+                </div>
+              </div>
+
+              <div id="fd-status-box" class="alert-box"></div>
+            </div>
+          </div>
+
+          <!-- Right column: WEB (+1/-1), Sequential Coil Packing, PHASES, mFisher, PRU -->
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <h3>WEB Intrasaccular Sizing (+1 mm Width / -1 mm Height Rule)</h3>
+              <div class="grid-2">
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">+1 / -1 Rule Target</div>
+                  <div id="web-rule-target" class="kpi-tile-val">6.8 x 4.6 mm</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Recommended WEB SKU</div>
+                  <div id="web-sku-rec" class="kpi-tile-val">WEB 7 x 5 mm</div>
+                </div>
+              </div>
+              <div class="btn-row">
+                <span class="badge badge--cyan">Delivery: <strong id="web-via-rec">VIA 21</strong></span>
+                <span class="badge badge--emerald">Lateral Compression: <strong id="web-comp-pct">17.1%</strong></span>
+              </div>
+              <div id="web-status-box" class="alert-box"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>Sequential Detachable Coil Packing Density (&gt;= 24% Target)</h3>
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="coil-role-select" class="field-label">Coil Role</label>
+                  <select id="coil-role-select" class="select-control">
+                    <option value="Framing (3D)">Framing (3D)</option>
+                    <option value="Filling">Filling</option>
+                    <option value="Finishing">Finishing</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="coil-diam-select" class="field-label">Primary Diam</label>
+                  <select id="coil-diam-select" class="select-control"></select>
+                </div>
+                <div class="field-group">
+                  <label for="coil-len-input" class="field-label">Length (cm)</label>
+                  <input id="coil-len-input" class="input-control" type="number" min="1" max="60" step="1" value="10" />
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" id="add-coil-btn" class="btn-primary">Add Coil</button>
+                <button type="button" id="pop-coil-btn" class="btn-secondary">Remove Last</button>
+                <button type="button" id="seed-coils-btn" class="btn-secondary">Phantom Coils</button>
+                <button type="button" id="reset-coils-btn" class="btn-danger">Clear Coils</button>
+              </div>
+
+              <div class="btn-row" style="justify-content: space-between;">
+                <span>Packing Density: <strong id="coil-pack-pct-val">0.0%</strong> (Sluzewski &gt;= 24% · Optimal 24–30%)</span>
+                <span id="coil-vol-summary-val" class="badge">0.0 / 100.0 mm³</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div id="coil-pack-bar" class="progress-fill"></div>
+              </div>
+              <div id="coil-verdict-box" class="alert-box"></div>
+
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>#</th><th>Role</th><th>Specs</th><th>Vol (mm³)</th></tr>
+                  </thead>
+                  <tbody id="coil-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>PHASES 5-Yr Rupture Risk (Greving 2014 PMID 24290159) &amp; mFisher</h3>
+              <div class="grid-2">
+                <div class="field-group">
+                  <label for="phases-pop-select" class="field-label">Population</label>
+                  <select id="phases-pop-select" class="select-control">
+                    <option value="na_eu">North American / European (0 pt)</option>
+                    <option value="japanese">Japanese (+3 pts)</option>
+                    <option value="finnish">Finnish (+5 pts)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="phases-site-select" class="field-label">Aneurysm Site</label>
+                  <select id="phases-site-select" class="select-control">
+                    <option value="ica">ICA (0 pt)</option>
+                    <option value="mca">MCA (+2 pts)</option>
+                    <option value="aca_pcom_post">ACA / Acom / Pcom / Posterior (+4 pts)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <label class="check-item"><input type="checkbox" id="phases-htn-chk" checked /> Hypertension (+1)</label>
+                <label class="check-item"><input type="checkbox" id="phases-age70-chk" /> Age &gt;= 70 yr (+1)</label>
+                <label class="check-item"><input type="checkbox" id="phases-sah-chk" /> Earlier SAH (+1)</label>
+              </div>
+
+              <div class="grid-2">
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">PHASES Score</div>
+                  <div id="phases-score-val" class="kpi-tile-val">5</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">5-Year Rupture Risk</div>
+                  <div id="phases-risk-val" class="kpi-tile-val">1.3%</div>
+                </div>
+              </div>
+              <div id="phases-status-box" class="alert-box"></div>
+
+              <div class="field-group">
+                <label for="mfisher-select" class="field-label">Modified Fisher SAH Grade (Frontera 2006)</label>
+                <select id="mfisher-select" class="select-control">
+                  <option value="0">Grade 0 — No SAH / No IVH</option>
+                  <option value="1">Grade 1 — Focal/Diffuse Thin SAH, No IVH</option>
+                  <option value="2">Grade 2 — Thin SAH + Bilateral IVH</option>
+                  <option value="3">Grade 3 — Thick Cisternal SAH, No IVH</option>
+                  <option value="4">Grade 4 — Thick SAH + Bilateral IVH</option>
+                </select>
+              </div>
+              <div id="mfisher-risk-box" class="alert-box"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>P2Y12 PRU Reactivity &amp; Pre-Flow-Diverter DAPT Checklist</h3>
+              <div class="field-group">
+                <label for="pru-input" class="field-label">VerifyNow P2Y12 Reaction Units (PRU)</label>
+                <input id="pru-input" class="input-control" type="number" min="10" max="420" step="1" value="128" />
+              </div>
+              <div id="pru-status-box" class="alert-box"></div>
+              <ul id="dapt-checklist-list" class="check-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: AVM and Dural AVF Angio-Architectural Stratifier
+           ================================================================ -->
+      <section id="tab-panel-2" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-2" hidden>
+        <div class="section-card stack-sm">
+          <h2>AVM &amp; Dural AVF Angio-Architectural Teaching Presets</h2>
+          <div id="avm-preset-grid" class="preset-chip-grid" role="group" aria-label="AVM and dAVF presets"></div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <!-- Left: Simultaneous 4-Score AVM Grader -->
+          <div class="section-card stack-sm">
+            <h3>Simultaneous AVM Grading (Spetzler-Martin, Lawton-Young, Buffalo &amp; RBAS)</h3>
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="avm-size-input" class="field-label">Max Nidus Diam (cm)</label>
+                <input id="avm-size-input" class="input-control" type="number" min="0.5" max="12" step="0.1" value="2.6" />
+              </div>
+              <div class="field-group">
+                <label for="avm-vol-input" class="field-label">Nidus Volume (mL, SRS RBAS)</label>
+                <input id="avm-vol-input" class="input-control" type="number" min="0.2" max="60" step="0.2" value="4.8" />
+              </div>
+              <div class="field-group">
+                <label for="avm-age-input" class="field-label">Patient Age (years)</label>
+                <input id="avm-age-input" class="input-control" type="number" min="1" max="95" step="1" value="28" />
+              </div>
+              <div class="field-group">
+                <label for="avm-pedicles-input" class="field-label">Feeding Pedicles (#)</label>
+                <input id="avm-pedicles-input" class="input-control" type="number" min="1" max="15" step="1" value="2" />
+              </div>
+              <div class="field-group" style="grid-column: span 2;">
+                <label for="avm-rbas-loc-select" class="field-label">Pollock-Flickinger RBAS Location Tier</label>
+                <select id="avm-rbas-loc-select" class="select-control">
+                  <option value="0">0 — Hemispheric / Corpus Callosum / Cerebellar</option>
+                  <option value="1">1 — Basal Ganglia / Thalamus / Brainstem</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <label class="check-item"><input type="checkbox" id="avm-eloquent-chk" /> Eloquent Cortex / Deep Nuclei (+1 SM / +1 Buffalo)</label>
+              <label class="check-item"><input type="checkbox" id="avm-deep-drain-chk" /> Deep Venous Drainage (+1 SM)</label>
+              <label class="check-item"><input type="checkbox" id="avm-unruptured-chk" /> Unruptured Presentation (+1 Lawton-Young)</label>
+              <label class="check-item"><input type="checkbox" id="avm-diffuse-chk" /> Diffuse Nidus Margins (+1 Lawton-Young)</label>
+              <label class="check-item"><input type="checkbox" id="avm-small-pedicles-chk" /> Most Feeders &lt;= 1 mm at Nidus (+1 Buffalo)</label>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Spetzler-Martin</div>
+                <div id="avm-kpi-sm" class="kpi-tile-val">Grade I</div>
+                <div id="avm-kpi-sm-sub" class="kpi-tile-sub">Size 1 + Eloq 0 + Deep 0</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Supp-SM (Lawton-Young)</div>
+                <div id="avm-kpi-suppsm" class="kpi-tile-val">3 / 10</div>
+                <div id="avm-kpi-suppsm-sub" class="kpi-tile-sub">SM 1 + Supp 2</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Buffalo Endovascular</div>
+                <div id="avm-kpi-buffalo" class="kpi-tile-val">1 / 5</div>
+                <div id="avm-kpi-buffalo-sub" class="kpi-tile-sub">Ped 1 + Diam 0 + Eloq 0</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Modified RBAS (SRS)</div>
+                <div id="avm-kpi-rbas" class="kpi-tile-val">1.04</div>
+                <div id="avm-kpi-rbas-sub" class="kpi-tile-sub">0.1V + 0.02Age + 0.3Loc</div>
+              </div>
+            </div>
+
+            <div id="avm-surgical-summary" class="alert-box"></div>
+            <div id="avm-endo-summary" class="alert-box alert-box--info"></div>
+          </div>
+
+          <!-- Right: Borden and Cognard dAVF CVD Topology + Onyx/NBCA Safety -->
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <div class="btn-row" style="justify-content: space-between;">
+                <h3 style="margin:0;">Borden (I–III) &amp; Cognard (I–V) dAVF CVD Stratifier</h3>
+                <div class="btn-row">
+                  <span id="davf-borden-badge" class="badge badge--cyan">Borden I</span>
+                  <span id="davf-cvd-badge" class="badge badge--emerald">No CVD</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="davf-cognard-select" class="field-label">Cognard Venous Drainage Pattern (PMID 7862961)</label>
+                <select id="davf-cognard-select" class="select-control">
+                  <option value="I">Type I — Anterograde Dural Sinus Drainage Only</option>
+                  <option value="IIa">Type IIa — Retrograde Dural Sinus Reflux (No CVD)</option>
+                  <option value="IIb">Type IIb — Anterograde Sinus + Cortical Venous Reflux (CVD)</option>
+                  <option value="IIa+b">Type IIa+b — Retrograde Sinus + Cortical Venous Reflux (CVD)</option>
+                  <option value="III">Type III — Direct Cortical Venous Drainage (No Sinus)</option>
+                  <option value="IV">Type IV — Direct CVD + Venous Ectasia (&gt;5 mm / &gt;3x)</option>
+                  <option value="V">Type V — Direct Spinal Perimedullary Venous Drainage</option>
+                </select>
+              </div>
+
+              <div id="davf-topology-svg" class="svg-frame"></div>
+              <div id="davf-clinical-box" class="alert-box"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>Onyx / n-BCA Premature Venous-Outlet Occlusion Guard</h3>
+              <ul id="onyx-checklist-list" class="check-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: Moyamoya Suzuki/Berlin, STA-MCA Poiseuille and CHS Guard
+           ================================================================ -->
+      <section id="tab-panel-3" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-3" hidden>
+        <div class="section-card stack-sm">
+          <h2>Moyamoya &amp; STA-MCA Direct Revascularization Presets</h2>
+          <div id="bypass-preset-grid" class="preset-chip-grid" role="group" aria-label="Moyamoya and bypass presets"></div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <!-- Left: Poiseuille STA-MCA and Fish-Mouth Canvas + Cut-Flow Index -->
+          <div class="section-card stack-sm">
+            <h3>Hagen-Poiseuille STA-MCA Flow, Fish-Mouth Geometry &amp; Charbel Cut-Flow Index (CFI)</h3>
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="bp-sta-diam-input" class="field-label">Donor STA Diam (mm)</label>
+                <input id="bp-sta-diam-input" class="input-control" type="number" min="0.6" max="3.0" step="0.1" value="1.5" />
+              </div>
+              <div class="field-group">
+                <label for="bp-m4-diam-input" class="field-label">Recipient M4 Diam (mm)</label>
+                <input id="bp-m4-diam-input" class="input-control" type="number" min="0.5" max="2.5" step="0.1" value="1.0" />
+              </div>
+              <div class="field-group">
+                <label for="bp-bevel-input" class="field-label">Fish-Mouth Bevel (deg)</label>
+                <input id="bp-bevel-input" class="input-control" type="number" min="25" max="90" step="1" value="45" />
+              </div>
+              <div class="field-group">
+                <label for="bp-deltap-input" class="field-label">Driving Delta-P (mmHg)</label>
+                <input id="bp-deltap-input" class="input-control" type="number" min="20" max="90" step="1" value="50" />
+              </div>
+              <div class="field-group">
+                <label for="bp-pedicle-len-input" class="field-label">STA Pedicle Len (cm)</label>
+                <input id="bp-pedicle-len-input" class="input-control" type="number" min="3.0" max="15.0" step="0.5" value="7.0" />
+              </div>
+              <div class="field-group">
+                <label for="bp-cutflow-input" class="field-label">Cut Flow Q_cut (mL/min)</label>
+                <input id="bp-cutflow-input" class="input-control" type="number" min="5" max="120" step="1" value="42" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="bp-bypassflow-input" class="field-label">Measured Post-Anastomosis Bypass Flow Q_bypass (mL/min)</label>
+                <input id="bp-bypassflow-input" class="input-control" type="number" min="0" max="120" step="1" value="30" />
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="bypass-flow-canvas" width="760" height="310" aria-label="STA-MCA Hagen-Poiseuille fish-mouth anastomosis flow canvas"></canvas>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Charbel CFI (Bypass/Cut)</div>
+                <div id="bp-kpi-cfi" class="kpi-tile-val">0.71</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Poiseuille Q_STA (r^4)</div>
+                <div id="bp-kpi-qsta" class="kpi-tile-val">68.5 mL/m</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Fish-Mouth Orifice</div>
+                <div id="bp-kpi-orifice" class="kpi-tile-val">2.50 mm²</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">STA : M4 Match</div>
+                <div id="bp-kpi-ratio" class="kpi-tile-val">1.50x</div>
+              </div>
+            </div>
+
+            <div id="bp-cfi-box" class="alert-box"></div>
+            <div id="bp-geometry-box" class="alert-box"></div>
+          </div>
+
+          <!-- Right: Suzuki/Berlin Grader and CHS Hyperperfusion ICU Guard -->
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <h3>Moyamoya Suzuki (I–VI) &amp; Berlin Pre-Op Grader</h3>
+              <div class="field-group">
+                <label for="suzuki-stage-select" class="field-label">Suzuki Angiographic Stage (1969)</label>
+                <select id="suzuki-stage-select" class="select-control">
+                  <option value="I">Stage I — ICA Fork Narrowing Only</option>
+                  <option value="II">Stage II — Initiation of Basal Moyamoya</option>
+                  <option value="III" selected>Stage III — Intensification of Moyamoya (MCA/ACA Drop)</option>
+                  <option value="IV">Stage IV — Minimization of Moyamoya + PCA Stenosis</option>
+                  <option value="V">Stage V — Reduction of Moyamoya + Prominent ECA</option>
+                  <option value="VI">Stage VI — Disappearance of ICA &amp; Moyamoya (ECA Only)</option>
+                </select>
+              </div>
+              <div id="suzuki-detail-box" class="alert-box alert-box--info"></div>
+
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="berlin-dsa-select" class="field-label">Berlin DSA</label>
+                  <select id="berlin-dsa-select" class="select-control">
+                    <option value="1">1 pt: Steno-occlusive + MMV</option>
+                    <option value="2" selected>2 pts: + IC Compensation</option>
+                    <option value="3">3 pts: + EC-IC Compensation</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="berlin-mri-select" class="field-label">Berlin MRI</label>
+                  <select id="berlin-mri-select" class="select-control">
+                    <option value="0" selected>0 pt: Intact Parenchyma</option>
+                    <option value="1">1 pt: Ischemia/ICH/Atrophy</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="berlin-cvr-select" class="field-label">Berlin CVR</label>
+                  <select id="berlin-cvr-select" class="select-control">
+                    <option value="0">0 pt: Preserved (&gt;-5%)</option>
+                    <option value="2" selected>2 pts: Steal (&lt;-5%)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="btn-row" style="justify-content: space-between;">
+                <span>Berlin Pre-Op Score: <strong id="berlin-score-val">4 / 6</strong></span>
+              </div>
+              <div id="berlin-grade-box" class="alert-box"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>Post-Bypass Normocapnic &amp; MAP Window (CHS Hemorrhage Guard)</h3>
+              <div class="field-group">
+                <label for="icu-map-range" class="field-label">Post-Op ICU MAP (Target 75–90 mmHg): <strong id="icu-map-val">84 mmHg</strong></label>
+                <input id="icu-map-range" class="range-control" type="range" min="55" max="125" step="1" value="84" />
+              </div>
+              <div class="field-group">
+                <label for="icu-sbp-range" class="field-label">Post-Op ICU SBP (Target 110–130 mmHg): <strong id="icu-sbp-val">122 mmHg</strong></label>
+                <input id="icu-sbp-range" class="range-control" type="range" min="80" max="185" step="2" value="122" />
+              </div>
+              <div class="field-group">
+                <label for="icu-paco2-range" class="field-label">Arterial PaCO2 (Strict Normocapnia 35–40 mmHg): <strong id="icu-paco2-val">38 mmHg</strong></label>
+                <input id="icu-paco2-range" class="range-control" type="range" min="26" max="54" step="1" value="38" />
+              </div>
+              <div id="icu-guard-box" class="alert-box"></div>
+              <ul id="bypass-icu-checklist" class="check-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verified Clinical Evidence Band -->
+      <section id="references-section" class="references-band" aria-labelledby="refs-heading">
+        <h2 id="refs-heading" style="margin-top:0;">Verified Peer-Reviewed Literature Base (12 PubMed Citations)</h2>
+        <div id="references-grid" class="ref-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- B&amp;W Printable Neurovascular and Angiography Card (@media print) -->
+  <section id="printable-report" aria-label="Printable Neurovascular and Angiography Card"></section>
+
+  <!-- Footer -->
+  <footer class="portal-footer no-print">
+    <div class="container">
+      <strong>OpenNeuroVascular — Non-SaMD Educational &amp; Open-Science Neurovascular Co-Pilot</strong> ·
+      Part of <a href="https://prazg.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">prazg.github.io</a> ·
+      MIT License © 2026 Dr Prajwal Ghimire · Zero external CDNs · Zero patient data stored or transmitted.
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
