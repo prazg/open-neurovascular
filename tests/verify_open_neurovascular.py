@@ -689,6 +689,14 @@ def main() -> int:
         f"Missing verified PMIDs in JS or README.md: {missing_all_readme}",
     )
 
+    check(
+        "Number(pruRaw) || 120" not in an_src
+        and "numOr(pruRaw, 120)" in an_src
+        and "EXTREME HYPER-RESPONDER" in an_src,
+        "Zero-safe P2Y12 PRU guard (PRU=0 preserved as extreme hyper-responder bleed hazard)",
+        "Falsy-zero PRU bug detected in js/aneurysmSizing.js",
+    )
+
     print("\n" + "=" * 78)
     if failures:
         print(f"VERIFICATION FAILED: {len(failures)} check(s) failed, {passed} passed.")

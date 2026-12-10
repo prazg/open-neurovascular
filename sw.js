@@ -1,4 +1,4 @@
-const CACHE_NAME = 'open-neurovascular-v1.0.0';
+const CACHE_NAME = 'open-neurovascular-v1.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',

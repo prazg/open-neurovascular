@@ -458,8 +458,14 @@ export function computePhasesScore({ population, hypertension, age70Plus, maxDom
 /**
  * Evaluates P2Y12 Reaction Units (PRU) pre-flow-diverter / stent DAPT window.
  */
+function numOr(val, fallback) {
+  if (val === '' || val === null || val === undefined) return fallback;
+  const n = Number(val);
+  return Number.isFinite(n) ? n : fallback;
+}
+
 export function evaluateP2y12Pru(pruRaw) {
-  const pru = Math.max(0, Math.min(450, Number(pruRaw) || 120));
+  const pru = Math.max(0, Math.min(450, numOr(pruRaw, 120)));
   if (pru > 208) {
     return {
       pru,
@@ -479,8 +485,8 @@ export function evaluateP2y12Pru(pruRaw) {
   if (pru < 60) {
     return {
       pru,
-      category: 'HYPER-RESPONDER (Hemorrhagic Risk)',
-      level: 'warn',
+      category: pru <= 20 ? 'EXTREME HYPER-RESPONDER (Severe Bleed Hazard)' : 'HYPER-RESPONDER (Hemorrhagic Risk)',
+      level: pru <= 20 ? 'danger' : 'warn',
       action: 'Excess platelet inhibition (<60 PRU): elevated groin/ICH bleeding risk; check de-escalation protocol if clinically appropriate.'
     };
   }
